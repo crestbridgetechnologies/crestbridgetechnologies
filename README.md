@@ -8,13 +8,13 @@
 **Connecting Ideas to Innovation.**
 
 [![Based in](https://img.shields.io/badge/Based%20in-Owerri%2C%20Imo%20State-0B2A4A?style=flat-square)](https://github.com/crestbridgetechnologies)
-[![Focus](https://img.shields.io/badge/Focus-ICT%20%26%20Technology-12708A?style=flat-square)](https://github.com/crestbridgetechnologies)
+[![Focus](https://img.shields.io/badge/Focus-Web%20%26%20Software-12708A?style=flat-square)](https://github.com/crestbridgetechnologies)
 
 </div>
 
 ## About
 
-Crestbridge Technologies is an ICT and technology company based in Owerri, Imo State. We design and build websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.
+Crestbridge Technologies is a software company based in Owerri, Imo State. We design and build websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.
 
 Every engagement starts with understanding the workflow, the people involved and the outcome they need. From there we design, build and refine a solution that fits, then support it as it grows. Our tagline sums up the approach: **"Connecting Ideas to Innovation."**
 
@@ -32,6 +32,13 @@ Schools · Small and medium businesses · Startups · Individuals
 
 - [Sherman Nagel Result Portal](https://portal.shermannagel.sch.ng) - role-based result management with score entry, publishing, analytics, scratch-card PINs and QR-verifiable results.
 - [Sherman Nagel CBT Portal](https://cbt.shermannagel.sch.ng) - computer-based testing for entrance aptitude exams, with timed papers, secure PINs and published results.
+
+## How we work
+
+1. **Understand** - talk through the goal, the people who will use the system and the constraints.
+2. **Plan** - agree what will be built, what matters most and how the work will be reviewed.
+3. **Build** - design and develop in stages, with working builds to review and feedback to act on.
+4. **Handover** - launch the system, document the important parts and agree support options.
 
 ## Contact
 

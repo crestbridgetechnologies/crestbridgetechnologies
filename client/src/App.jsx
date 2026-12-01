@@ -5,30 +5,50 @@ const services = [
     number: '01',
     title: 'Websites',
     description:
-      'Professional, fast and easy-to-manage websites that give schools, businesses and organisations a clear presence online.',
+      'Clear, fast websites that explain what you do, publish updates and help parents, customers or students find the right information.',
+    fit: 'Best for schools, organisations and businesses building a dependable online presence.',
   },
   {
     number: '02',
     title: 'Web Applications',
     description:
-      'Secure browser-based platforms for admissions, results, payments, bookings and the day-to-day work that happens behind the scenes.',
+      'Browser-based platforms for results, admissions, bookings and internal tasks, built around the roles and permissions your team uses every day.',
+    fit: 'Best for work that needs sign-in, structured data and repeatable workflows.',
   },
   {
     number: '03',
     title: 'Custom Business Software',
     description:
-      'Tailored systems built around your processes, from role-based dashboards and reporting to data tools and integrations.',
+      'Tailored dashboards, data tools and integrations for the work off-the-shelf products cannot quite handle.',
+    fit: 'Best when your process is specific and the tool needs to fit the team.',
   },
 ]
 
-const audiences = ['Schools', 'Small and medium businesses', 'Startups', 'Individuals']
+const proofPoints = [
+  {
+    title: 'Live school platforms',
+    detail: 'Result and CBT portals in production',
+  },
+  {
+    title: 'Websites, apps and software',
+    detail: 'From first plan to handover',
+  },
+  {
+    title: 'Built around real workflows',
+    detail: 'Roles, permissions and clear data handling',
+  },
+  {
+    title: 'Owerri, Nigeria',
+    detail: 'Working locally and remotely',
+  },
+]
 
 const projects = [
   {
     number: '01',
     title: 'Sherman Nagel Result Portal',
     description:
-      'Role-based result management for teachers, administrators, students and guardians. Score entry, publishing, analytics, scratch-card PINs, CSV exports and QR-verifiable results in one secure platform.',
+      'Role-based result management for teachers, administrators, students and guardians. Score entry, publishing, analytics, scratch-card PINs, CSV exports and QR-verifiable results in one platform.',
     stack: 'React - Node.js - Supabase - Cloudflare',
     href: 'https://portal.shermannagel.sch.ng',
     linkText: 'Visit live portal',
@@ -44,6 +64,33 @@ const projects = [
   },
 ]
 
+const processSteps = [
+  {
+    number: '01',
+    title: 'Understand',
+    description:
+      'We talk through the goal, the people who will use the system and the constraints you already know about.',
+  },
+  {
+    number: '02',
+    title: 'Plan',
+    description:
+      'We agree what will be built, what matters most and how the work will be reviewed.',
+  },
+  {
+    number: '03',
+    title: 'Build',
+    description:
+      'We design and develop in stages, with working builds you can see and feedback we can act on.',
+  },
+  {
+    number: '04',
+    title: 'Handover',
+    description:
+      'We launch the system, document the important parts and agree support options going forward.',
+  },
+]
+
 const faqs = [
   {
     question: 'What kind of projects do you take on?',
@@ -56,13 +103,18 @@ const faqs = [
       'Yes. We have built production result and computer-based testing portals for schools, including role-based access, secure PINs and result verification.',
   },
   {
-    question: 'How does a project start?',
+    question: 'Can you improve an existing system?',
     answer:
-      'We begin with a short conversation about the goal, the people who will use the system and the outcome you need. From there we agree scope and build in stages.',
+      'Yes. We can review what is already in place, identify the highest-value changes and build on it where that makes sense.',
   },
   {
-    question: 'Where are you based?',
-    answer: 'Owerri, Imo State, Nigeria. We work with clients remotely as well as locally.',
+    question: 'Do you work outside Owerri?',
+    answer: 'Yes. We work with local clients and collaborate remotely with teams elsewhere.',
+  },
+  {
+    question: 'What should I include in my first message?',
+    answer:
+      'A short note on the goal, the people who will use it, any deadline and what you already have is enough to start.',
   },
   {
     question: 'How do I get in touch?',
@@ -97,10 +149,21 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    if (themeColor) {
+      themeColor.setAttribute('content', theme === 'dark' ? '#071a2b' : '#ffffff')
+    }
+
+    const favicon = document.getElementById('favicon')
+    if (favicon) {
+      favicon.setAttribute('href', theme === 'dark' ? '/favicon-white.svg' : '/favicon.svg')
+    }
+
     try {
       localStorage.setItem('crestbridge-theme', theme)
     } catch {
-      // Storage may be unavailable (e.g. private browsing); the toggle still works.
+      // Storage may be unavailable; the toggle still works.
     }
   }, [theme])
 
@@ -109,22 +172,37 @@ function App() {
   return (
     <div id="top" className="site">
       <a className="skip-link" href="#main">
-        Skip to content
+        Skip to main content
       </a>
 
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#top" aria-label="Crestbridge Technologies - home">
             <span className="brand-logo-card">
-              <img className="logo-light" src="/logo-light.svg" alt="Crestbridge Technologies" />
-              <img className="logo-dark" src="/logo-dark.svg" alt="" aria-hidden="true" />
+              <img
+                className="logo-light"
+                src="/logo-light.svg"
+                alt=""
+                aria-hidden="true"
+                width="854"
+                height="220"
+              />
+              <img
+                className="logo-dark"
+                src="/logo-dark.svg"
+                alt=""
+                aria-hidden="true"
+                width="854"
+                height="220"
+              />
             </span>
           </a>
           <div className="header-actions">
             <nav className="site-nav" aria-label="Primary">
-              <a href="#about">About</a>
-              <a href="#services">Services</a>
               <a href="#work">Work</a>
+              <a href="#services">Services</a>
+              <a href="#process">Process</a>
+              <a href="#about">About</a>
               <a href="#faq">FAQ</a>
               <a href="#contact">Contact</a>
             </nav>
@@ -141,27 +219,31 @@ function App() {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">ICT &amp; technology company - Owerri, Imo State</p>
+              <p className="eyebrow">Software company - Owerri, Nigeria</p>
               <h1 id="hero-title">
-                Connecting Ideas to <span>Innovation.</span>
+                Software your school or business can <span>run on.</span>
               </h1>
               <p className="hero-description">
-                Crestbridge Technologies designs and builds websites, web applications and business software
-                for schools, growing businesses, startups and individuals. We work closely with every client to
-                turn a clear idea into a product people can use every day.
+                From school result portals to everyday business tools, Crestbridge Technologies builds websites,
+                web applications and custom software for teams in Owerri and beyond. Clear process, practical
+                design and systems people can actually use.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry">
+                <a
+                  className="button button-primary"
+                  href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry"
+                >
                   Start a project
                 </a>
                 <a className="button button-ghost" href="#work">
                   See our work
                 </a>
               </div>
+              <p className="hero-note">Tell us what you need and we will suggest a practical next step.</p>
             </div>
 
             <div className="hero-visual" aria-hidden="true">
@@ -192,49 +274,14 @@ function App() {
           </div>
         </section>
 
-        <section className="section about" id="about" aria-labelledby="about-title">
-          <div className="container about-grid">
-            <div className="about-copy">
-              <p className="section-kicker">About us</p>
-              <h2 id="about-title">Technology that works in the real world.</h2>
-              <p>
-                Based in Owerri, Imo State, Crestbridge Technologies works across public-facing websites,
-                internal web applications and custom software. Our focus is on solving the actual problems our
-                clients face, not adding another layer of complexity.
-              </p>
-              <p>
-                Every engagement starts with understanding the workflow, the people involved and the outcome
-                they need. From there we design, build and refine a solution that fits, then support it as it
-                grows.
-              </p>
-            </div>
-            <div className="about-card">
-              <span className="about-card-label">Our tagline</span>
-              <strong>Connecting Ideas to Innovation.</strong>
-              <p>We take an idea from conversation to something people can actually use.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section services" id="services" aria-labelledby="services-title">
-          <div className="container">
-            <div className="section-heading">
-              <p className="section-kicker">What we do</p>
-              <h2 id="services-title">Digital solutions, built to fit.</h2>
-              <p>
-                Three core services, each shaped around the needs of the client rather than a one-size-fits-all
-                template.
-              </p>
-            </div>
-            <div className="service-grid">
-              {services.map((service) => (
-                <article className="service-card" key={service.number}>
-                  <span className="service-number">{service.number}</span>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                </article>
-              ))}
-            </div>
+        <section className="proof" aria-label="Key facts about Crestbridge Technologies">
+          <div className="container proof-grid">
+            {proofPoints.map((point) => (
+              <div className="proof-item" key={point.title}>
+                <strong>{point.title}</strong>
+                <span>{point.detail}</span>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -243,7 +290,10 @@ function App() {
             <div className="section-heading">
               <p className="section-kicker">Featured work</p>
               <h2 id="work-title">Real systems, built for real organisations.</h2>
-              <p>A selection of production platforms delivered for Sherman Nagel schools.</p>
+              <p>
+                Two production platforms delivered for Sherman Nagel schools, covering both result management
+                and computer-based testing.
+              </p>
             </div>
             <div className="work-grid">
               {projects.map((project) => (
@@ -261,38 +311,93 @@ function App() {
           </div>
         </section>
 
+        <section className="section services" id="services" aria-labelledby="services-title">
+          <div className="container">
+            <div className="section-heading">
+              <p className="section-kicker">What we do</p>
+              <h2 id="services-title">Websites, web apps and software that fit.</h2>
+              <p>
+                Three focused services, each shaped around the people who will use the finished product and the
+                work they need to do.
+              </p>
+            </div>
+            <div className="service-grid">
+              {services.map((service) => (
+                <article className="service-card" key={service.number}>
+                  <span className="service-number">{service.number}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <span className="service-fit">{service.fit}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section process" id="process" aria-labelledby="process-title">
+          <div className="container">
+            <div className="section-heading">
+              <p className="section-kicker">How we work</p>
+              <h2 id="process-title">A clear path from idea to handover.</h2>
+              <p>Every project is shaped around its own goals, but the working rhythm stays simple and visible.</p>
+            </div>
+            <ol className="process-grid">
+              {processSteps.map((step) => (
+                <li className="process-step" key={step.number}>
+                  <span className="service-number">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="section about" id="about" aria-labelledby="about-title">
+          <div className="container about-grid">
+            <div className="about-copy">
+              <p className="section-kicker">About us</p>
+              <h2 id="about-title">A focused team with practical experience.</h2>
+              <p>
+                Based in Owerri, Imo State, Crestbridge Technologies works across public-facing websites,
+                internal web applications and custom software. We start with the workflow, the people involved
+                and the outcome they need, then shape a solution that fits.
+              </p>
+              <p>
+                Our featured work includes live school platforms used for results and computer-based testing.
+                That experience shapes how we think about access, data and reliability from the first
+                conversation.
+              </p>
+              <a className="text-link" href="#owner">
+                Meet the owner <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div className="about-card">
+              <span className="about-card-label">Our approach</span>
+              <strong>Start with the workflow. Build what fits.</strong>
+              <p>
+                We keep the technology purposeful, easy to use and ready to grow with the people who rely on it.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="section owner" id="owner" aria-labelledby="owner-title">
           <div className="container owner-grid">
             <div>
               <p className="section-kicker">About the owner</p>
-              <h2 id="owner-title">Built by Gerald Mathew.</h2>
+              <h2 id="owner-title">Gerald Mathew, owner and lead developer.</h2>
             </div>
             <div>
               <p>
-                Gerald leads the technical work at Crestbridge Technologies, bringing hands-on experience
-                across web interfaces, backend services and secure school systems. His broader portfolio
-                includes production platforms, open-source tooling and systems projects.
+                Gerald leads design and development at Crestbridge Technologies, with hands-on experience across
+                web interfaces, backend services and school systems. His wider portfolio includes production
+                platforms, open-source tooling and systems projects.
               </p>
               <a className="text-link" href="https://gerald-mathew.me" target="_blank" rel="noopener noreferrer">
                 View portfolio <span aria-hidden="true">→</span>
               </a>
             </div>
-          </div>
-        </section>
-
-        <section className="section audience" id="who-we-help" aria-labelledby="audience-title">
-          <div className="container audience-inner">
-            <div>
-              <p className="section-kicker">Who we help</p>
-              <h2 id="audience-title">For people and organisations with ideas to share.</h2>
-            </div>
-            <ul className="chip-list">
-              {audiences.map((audience) => (
-                <li className="chip" key={audience}>
-                  {audience}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -304,10 +409,12 @@ function App() {
               <p>Still wondering about something? Send a message and we will help.</p>
             </div>
             <div className="faq-list">
-              {faqs.map((faq) => (
+              {faqs.map((faq, index) => (
                 <details className="faq-item" key={faq.question}>
-                  <summary>{faq.question}</summary>
-                  <p>{faq.answer}</p>
+                  <summary id={`faq-question-${index + 1}`} aria-controls={`faq-answer-${index + 1}`}>
+                    {faq.question}
+                  </summary>
+                  <p id={`faq-answer-${index + 1}`}>{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -318,8 +425,11 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <p className="section-kicker">Contact</p>
-              <h2 id="contact-title">Let's turn an idea into something useful.</h2>
-              <p>Reach out about websites, web applications or business software.</p>
+              <h2 id="contact-title">Tell us about your project.</h2>
+              <p>
+                Send a short note about the goal, the people who will use it and any deadline. We will suggest a
+                practical next step.
+              </p>
             </div>
             <div className="contact-grid">
               <a className="contact-card" href="mailto:geraldmathewdev@gmail.com">
@@ -327,6 +437,11 @@ function App() {
                 <strong>geraldmathewdev@gmail.com</strong>
                 <span className="contact-action">Send an email →</span>
               </a>
+              <div className="contact-card">
+                <span className="contact-label">Location</span>
+                <strong>Owerri, Nigeria</strong>
+                <span className="contact-action">Working locally and remotely</span>
+              </div>
               <a
                 className="contact-card"
                 href="https://gerald-mathew.me"
@@ -337,12 +452,13 @@ function App() {
                 <strong>gerald-mathew.me</strong>
                 <span className="contact-action">View portfolio →</span>
               </a>
-              <div className="contact-card">
-                <span className="contact-label">Location</span>
-                <strong>Owerri, Nigeria</strong>
-                <span className="contact-action">Working locally and remotely</span>
-              </div>
             </div>
+            <a
+              className="button button-primary contact-cta"
+              href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry"
+            >
+              Start a project
+            </a>
           </div>
         </section>
       </main>
@@ -350,9 +466,20 @@ function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <a className="footer-brand" href="#top" aria-label="Back to top">
-            <img src="/logo-dark.svg" alt="Crestbridge Technologies" />
+            <img src="/logo-dark.svg" alt="" aria-hidden="true" width="854" height="220" />
           </a>
-          <p>© {new Date().getFullYear()} Crestbridge Technologies - Connecting Ideas to Innovation.</p>
+          <nav className="footer-nav" aria-label="Footer">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#owner">Owner</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div className="container footer-bottom">
+          <p>© {new Date().getFullYear()} Crestbridge Technologies - Owerri, Nigeria</p>
+          <p>Connecting Ideas to Innovation.</p>
         </div>
       </footer>
     </div>

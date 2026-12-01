@@ -3,13 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B2A4A" />
+    <meta id="theme-color" name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Crestbridge Technologies is an ICT and technology company in Owerri, Imo State, building websites, web applications and custom business software. Connecting Ideas to Innovation."
+      content="Crestbridge Technologies builds websites, web applications and custom software for schools, SMEs and startups in Owerri and beyond."
     />
+    <meta property="og:site_name" content="Crestbridge Technologies" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Crestbridge Technologies | Websites, Web Apps and Custom Software in Owerri"
+    />
+    <meta
+      property="og:description"
+      content="Practical websites, web applications and custom software for schools, SMEs and startups. Based in Owerri, Nigeria."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Crestbridge Technologies | Websites, Web Apps and Custom Software in Owerri"
+    />
+    <meta
+      name="twitter:description"
+      content="Practical websites, web applications and custom software for schools, SMEs and startups. Based in Owerri, Nigeria."
+    />
+    <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (function () {
+        var themeMeta = document.getElementById('theme-color')
+        var favicon = document.getElementById('favicon')
+
+        function applyTheme(theme) {
+          document.documentElement.dataset.theme = theme
+          if (themeMeta) {
+            themeMeta.setAttribute('content', theme === 'dark' ? '#071a2b' : '#ffffff')
+          }
+          if (favicon) {
+            favicon.setAttribute('href', theme === 'dark' ? '/favicon-white.svg' : '/favicon.svg')
+          }
+        }
+
         try {
           var stored = localStorage.getItem('crestbridge-theme')
           var theme =
@@ -18,15 +51,28 @@
               : window.matchMedia('(prefers-color-scheme: dark)').matches
                 ? 'dark'
                 : 'light'
-          document.documentElement.dataset.theme = theme
+          applyTheme(theme)
         } catch (error) {
-          document.documentElement.dataset.theme = 'light'
+          applyTheme('light')
         }
       })()
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon-white.svg" media="(prefers-color-scheme: dark)" />
-    <title>Crestbridge Technologies | Connecting Ideas to Innovation</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Crestbridge Technologies",
+        "description": "Crestbridge Technologies designs and builds websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.",
+        "email": "geraldmathewdev@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Owerri",
+          "addressRegion": "Imo",
+          "addressCountry": "NG"
+        }
+      }
+    </script>
+    <title>Crestbridge Technologies | Websites, Web Apps and Custom Software in Owerri</title>
   </head>
   <body>
     <div id="root"></div>
