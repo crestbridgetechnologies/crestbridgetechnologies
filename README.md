@@ -45,6 +45,7 @@ Schools · Small and medium businesses · Startups · Individuals
 - **Email:** [geraldmathewdev@gmail.com](mailto:geraldmathewdev@gmail.com)
 - **Owner:** [gerald-mathew.me](https://gerald-mathew.me)
 - **Location:** Owerri, Nigeria
+- **Response:** We aim to reply within 2 business days.
 
 ## Brand palette
 
@@ -68,6 +69,7 @@ Netlify uses `client/` as the base directory and `dist/` as the publish director
 
 ## Links
 
+- [Live website](https://crestbridgetechnologies.netlify.app/)
 - [Crestbridge Technologies on GitHub](https://github.com/crestbridgetechnologies)
 - [Portfolio of the owner](https://gerald-mathew.me)
 

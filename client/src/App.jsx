@@ -52,6 +52,7 @@ const projects = [
     stack: 'React - Node.js - Supabase - Cloudflare',
     href: 'https://portal.shermannagel.sch.ng',
     linkText: 'Visit live portal',
+    visual: 'portal',
   },
   {
     number: '02',
@@ -61,6 +62,7 @@ const projects = [
     stack: 'React - Node.js - Supabase - Cloudflare',
     href: 'https://cbt.shermannagel.sch.ng',
     linkText: 'Visit live portal',
+    visual: 'exam',
   },
 ]
 
@@ -117,6 +119,10 @@ const faqs = [
       'A short note on the goal, the people who will use it, any deadline and what you already have is enough to start.',
   },
   {
+    question: 'How soon will I hear back?',
+    answer: 'We aim to reply within 2 business days.',
+  },
+  {
     question: 'How do I get in touch?',
     answer:
       'Email geraldmathewdev@gmail.com with a short note about what you need and we will take it from there.',
@@ -137,6 +143,98 @@ function SunIcon() {
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
     </svg>
+  )
+}
+
+function PortalMockup() {
+  return (
+    <div className="work-visual portal-visual" aria-hidden="true">
+      <div className="browser-shell">
+        <div className="browser-bar">
+          <span />
+          <span />
+          <span />
+          <em>portal.shermannagel.sch.ng</em>
+        </div>
+        <div className="portal-screen">
+          <div className="portal-side">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="portal-content">
+            <div className="screen-heading">
+              <span />
+              <b />
+            </div>
+            <div className="screen-metrics">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="screen-table">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+        </div>
+      </div>
+      <span className="visual-note">Education platform / result portal</span>
+    </div>
+  )
+}
+
+function ExamMockup() {
+  return (
+    <div className="work-visual exam-visual" aria-hidden="true">
+      <div className="exam-window">
+        <div className="exam-bar">
+          <span>MATHEMATICS</span>
+          <em>32:14</em>
+        </div>
+        <div className="exam-progress">
+          <i />
+        </div>
+        <div className="exam-body">
+          <div className="exam-q">
+            <b>12</b>
+            <p>
+              <i />
+              <i />
+              <i className="short" />
+            </p>
+          </div>
+          <div className="exam-options">
+            <div>
+              <b>A</b>
+              <i />
+            </div>
+            <div className="picked">
+              <b>B</b>
+              <i />
+            </div>
+            <div>
+              <b>C</b>
+              <i />
+            </div>
+            <div>
+              <b>D</b>
+              <i />
+            </div>
+          </div>
+        </div>
+        <div className="exam-foot">
+          <em>PREV</em>
+          <b>NEXT</b>
+        </div>
+      </div>
+      <span className="visual-note">Computer-based testing / exam view</span>
+    </div>
   )
 }
 
@@ -243,7 +341,7 @@ function App() {
                   See our work
                 </a>
               </div>
-              <p className="hero-note">Tell us what you need and we will suggest a practical next step.</p>
+              <p className="hero-note">Tell us what you need. We reply within 2 business days.</p>
             </div>
 
             <div className="hero-visual" aria-hidden="true">
@@ -300,6 +398,7 @@ function App() {
                 <article className="work-card" key={project.number}>
                   <span className="service-number">{project.number}</span>
                   <h3>{project.title}</h3>
+                  {project.visual === 'portal' ? <PortalMockup /> : <ExamMockup />}
                   <p>{project.description}</p>
                   <span className="work-stack">{project.stack}</span>
                   <a className="work-link" href={project.href} target="_blank" rel="noopener noreferrer">
@@ -427,8 +526,8 @@ function App() {
               <p className="section-kicker">Contact</p>
               <h2 id="contact-title">Tell us about your project.</h2>
               <p>
-                Send a short note about the goal, the people who will use it and any deadline. We will suggest a
-                practical next step.
+                Send a short note about the goal, the people who will use it and any deadline. We reply within 2
+                business days.
               </p>
             </div>
             <div className="contact-grid">
