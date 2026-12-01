@@ -66,7 +66,7 @@ function App() {
 
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#top" aria-label="Crestbridge Technologies — home">
+          <a className="brand" href="#top" aria-label="Crestbridge Technologies - home">
             <span className="brand-logo-card">
               <img className="logo-light" src="/logo-light.svg" alt="Crestbridge Technologies" />
               <img className="logo-dark" src="/logo-dark.svg" alt="" aria-hidden="true" />
@@ -142,13 +142,6 @@ function App() {
           </div>
         </section>
 
-        <aside className="notice" aria-label="Site status">
-          <div className="container notice-inner">
-            <span className="notice-badge">Placeholder</span>
-            <p>This is a temporary site while the full Crestbridge Technologies website is being built.</p>
-          </div>
-        </aside>
-
         <section className="section about" id="about" aria-labelledby="about-title">
           <div className="container about-grid">
             <div className="about-copy">
@@ -157,7 +150,7 @@ function App() {
               <p>
                 Based in Owerri, Imo State, Crestbridge Technologies helps clients turn ideas into useful
                 digital products. We start by understanding what each person or organisation actually needs,
-                then build a solution that fits — whether that is a website, a web application or software for
+                then build a solution that fits - whether that is a website, a web application or software for
                 day-to-day operations.
               </p>
               <p>
