@@ -14,24 +14,30 @@
 
 ## About
 
-Crestbridge Technologies is an ICT and technology company based in Owerri, Imo State. We build websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.
+Crestbridge Technologies is an ICT and technology company based in Owerri, Imo State. We design and build websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.
 
-We aim to help our clients put technology to practical use. Whether the need is a website, a web application or software for a business, we work to turn ideas into useful products - captured in our tagline, **"Connecting Ideas to Innovation."**
+Every engagement starts with understanding the workflow, the people involved and the outcome they need. From there we design, build and refine a solution that fits, then support it as it grows. Our tagline sums up the approach: **"Connecting Ideas to Innovation."**
 
 ## What we do
 
-- **Websites** - clear, dependable sites that represent organisations well online.
-- **Web applications** - browser-based tools that make everyday processes easier.
-- **Custom business software** - practical tools shaped around how clients actually work.
+- **Websites** - professional, fast and easy-to-manage sites that give organisations a clear presence online.
+- **Web applications** - secure browser-based platforms for admissions, results, payments and day-to-day operations.
+- **Custom business software** - tailored systems built around real workflows, from dashboards and reporting to data tools.
 
 ## Who we work with
 
 Schools · Small and medium businesses · Startups · Individuals
 
+## Featured work
+
+- [Sherman Nagel Result Portal](https://portal.shermannagel.sch.ng) - role-based result management with score entry, publishing, analytics, scratch-card PINs and QR-verifiable results.
+- [Sherman Nagel CBT Portal](https://cbt.shermannagel.sch.ng) - computer-based testing for entrance aptitude exams, with timed papers, secure PINs and published results.
+
 ## Contact
 
 - **Email:** [geraldmathewdev@gmail.com](mailto:geraldmathewdev@gmail.com)
 - **Owner:** [gerald-mathew.me](https://gerald-mathew.me)
+- **Location:** Owerri, Nigeria
 
 ## Brand palette
 
@@ -56,7 +62,7 @@ Netlify uses `client/` as the base directory and `dist/` as the publish director
 ## Links
 
 - [Crestbridge Technologies on GitHub](https://github.com/crestbridgetechnologies)
-- Website - coming soon
+- [Portfolio of the owner](https://gerald-mathew.me)
 
 ---
 
