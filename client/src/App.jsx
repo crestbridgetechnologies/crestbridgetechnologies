@@ -319,56 +319,28 @@ function App() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">Software company - Owerri, Nigeria</p>
-              <h1 id="hero-title">
-                Software your school or business can <span>run on.</span>
-              </h1>
-              <p className="hero-description">
-                From school result portals to everyday business tools, Crestbridge Technologies builds websites,
-                web applications and custom software for teams in Owerri and beyond. Clear process, practical
-                design and systems people can actually use.
-              </p>
-              <div className="hero-actions">
-                <a
-                  className="button button-primary"
-                  href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry"
-                >
-                  Start a project
-                </a>
-                <a className="button button-ghost" href="#work">
-                  See our work
-                </a>
-              </div>
-              <p className="hero-note">Tell us what you need. We reply within 2 business days.</p>
+          <div className="container hero-copy">
+            <p className="eyebrow">Software company - Owerri, Nigeria</p>
+            <h1 id="hero-title">
+              Software your school or business can <span>run on.</span>
+            </h1>
+            <p className="hero-description">
+              From school result portals to everyday business tools, Crestbridge Technologies builds websites,
+              web applications and custom software for teams in Owerri and beyond. Clear process, practical
+              design and systems people can actually use.
+            </p>
+            <div className="hero-actions">
+              <a
+                className="button button-primary"
+                href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry"
+              >
+                Start a project
+              </a>
+              <a className="button button-ghost" href="#work">
+                See our work
+              </a>
             </div>
-
-            <div className="hero-visual" aria-hidden="true">
-              <div className="hero-panel">
-                <div className="visual-card">
-                  <span className="visual-dot dot-cyan" />
-                  <div>
-                    <strong>Websites</strong>
-                    <small>A clear presence online</small>
-                  </div>
-                </div>
-                <div className="visual-card">
-                  <span className="visual-dot dot-teal" />
-                  <div>
-                    <strong>Web applications</strong>
-                    <small>Built for real workflows</small>
-                  </div>
-                </div>
-                <div className="visual-card">
-                  <span className="visual-dot dot-aqua" />
-                  <div>
-                    <strong>Business software</strong>
-                    <small>Secure from the start</small>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <p className="hero-note">Tell us what you need. We reply within 2 business days.</p>
           </div>
         </section>
 
