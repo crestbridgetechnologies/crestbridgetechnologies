@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 const services = [
   {
     number: '01',
@@ -21,7 +23,41 @@ const services = [
 
 const audiences = ['Schools', 'Small & medium businesses', 'Startups', 'Individuals']
 
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </svg>
+  )
+}
+
+function getInitialTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+}
+
 function App() {
+  const [theme, setTheme] = useState(getInitialTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('crestbridge-theme', theme)
+    } catch {
+      // Storage may be unavailable (e.g. private browsing); the toggle still works.
+    }
+  }, [theme])
+
+  const nextTheme = theme === 'dark' ? 'light' : 'dark'
+
   return (
     <div id="top" className="site">
       <a className="skip-link" href="#main">
@@ -32,14 +68,27 @@ function App() {
         <div className="container header-inner">
           <a className="brand" href="#top" aria-label="Crestbridge Technologies — home">
             <span className="brand-logo-card">
-              <img src="/logo-light.svg" alt="Crestbridge Technologies" />
+              <img className="logo-light" src="/logo-light.svg" alt="Crestbridge Technologies" />
+              <img className="logo-dark" src="/logo-dark.svg" alt="" aria-hidden="true" />
             </span>
           </a>
-          <nav className="site-nav" aria-label="Primary">
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#who-we-help">Who we help</a>
-          </nav>
+          <div className="header-actions">
+            <nav className="site-nav" aria-label="Primary">
+              <a href="#about">About</a>
+              <a href="#services">Services</a>
+              <a href="#who-we-help">Who we help</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={() => setTheme(nextTheme)}
+              aria-label={`Switch to ${nextTheme} mode`}
+              title={`Switch to ${nextTheme} mode`}
+            >
+              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -159,6 +208,33 @@ function App() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="section contact" id="contact" aria-labelledby="contact-title">
+          <div className="container">
+            <div className="section-heading">
+              <p className="section-kicker">Contact</p>
+              <h2 id="contact-title">Let’s turn an idea into something useful.</h2>
+              <p>Reach out about websites, web applications or business software.</p>
+            </div>
+            <div className="contact-grid">
+              <a className="contact-card" href="mailto:geraldmathewdev@gmail.com">
+                <span className="contact-label">Email</span>
+                <strong>geraldmathewdev@gmail.com</strong>
+                <span className="contact-action">Send an email →</span>
+              </a>
+              <a
+                className="contact-card"
+                href="https://gerald-mathew.me"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-label">Owner</span>
+                <strong>gerald-mathew.me</strong>
+                <span className="contact-action">View portfolio →</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>

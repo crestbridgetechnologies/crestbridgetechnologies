@@ -8,6 +8,22 @@
       name="description"
       content="Crestbridge Technologies is an ICT and technology company in Owerri, Imo State, building websites, web applications and custom business software. Connecting Ideas to Innovation."
     />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('crestbridge-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.dataset.theme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/svg+xml" href="/favicon-white.svg" media="(prefers-color-scheme: dark)" />
     <title>Crestbridge Technologies | Connecting Ideas to Innovation</title>

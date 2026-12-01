@@ -29,6 +29,11 @@ We aim to help our clients put technology to practical use. Whether the need is 
 
 Schools · Small and medium businesses · Startups · Individuals
 
+## Contact
+
+- **Email:** [geraldmathewdev@gmail.com](mailto:geraldmathewdev@gmail.com)
+- **Owner:** [gerald-mathew.me](https://gerald-mathew.me)
+
 ## Brand palette
 
 | Colour | Hex code |
@@ -44,6 +49,8 @@ The logo is available in two variations in [`client/public/`](client/public/): `
 ## Status
 
 This repository currently holds a placeholder website while the full Crestbridge Technologies site is developed. The frontend lives in [`client/`](client/) as a React + Vite app; from that directory, run `npm install` and `npm run dev` to view it locally.
+
+The site supports light and dark themes. It follows your system preference by default, and the toggle in the header saves your choice locally.
 
 Netlify uses `client/` as the base directory and `dist/` as the publish directory (configured in the Netlify UI).
 
