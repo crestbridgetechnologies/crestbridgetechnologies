@@ -184,7 +184,8 @@ async function sendNotFound(request, response, requestPath) {
 const server = createServer(async (request, response) => {
   try {
     const requestPath = new URL(request.url, `http://${request.headers.host}`).pathname
-    const normalized = requestPath.endsWith('/') && requestPath !== '/' ? requestPath.slice(0, -1) : requestPath
+    const normalized =
+      requestPath.endsWith('/') && requestPath !== '/' ? requestPath.slice(0, -1) : requestPath
 
     const redirect = redirects.find((rule) => rule.from === requestPath || rule.from === normalized)
     if (redirect) {

@@ -4,7 +4,11 @@ export default function SocialProof({ testimonials = [], metrics = [] }) {
   }
 
   return (
-    <section className="section social-proof" id="testimonials" aria-labelledby="social-proof-title">
+    <section
+      className="section social-proof"
+      id="testimonials"
+      aria-labelledby="social-proof-title"
+    >
       <div className="container">
         <div className="section-heading">
           <p className="section-kicker">Client feedback</p>

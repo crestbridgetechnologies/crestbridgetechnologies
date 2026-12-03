@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement to the website or repository.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Please describe the problem before the
+        proposed solution so it can be evaluated on its merits.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: The user or business need behind the request.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What you would like to see happen.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you have considered.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues and pull requests.
+          required: true
+        - label: This request does not contain secrets or personal data.
+          required: true

@@ -1,4 +1,5 @@
-const configuredSiteUrl = import.meta.env.VITE_SITE_URL || 'https://crestbridgetechnologies.netlify.app'
+const configuredSiteUrl =
+  import.meta.env.VITE_SITE_URL || 'https://crestbridgetechnologies.netlify.app'
 
 export const SITE_URL = configuredSiteUrl.replace(/\/+$/, '')
 
@@ -12,8 +13,7 @@ export const EMAIL = 'crestbridgetechnologies@gmail.com'
 export const MAILTO_URL = `mailto:${EMAIL}?subject=Project%20enquiry`
 export const TEL_URL = `tel:${PHONE_NUMBER}`
 
-export const WHATSAPP_MESSAGE =
-  'Hello Crestbridge Technologies, I would like to discuss a project.'
+export const WHATSAPP_MESSAGE = 'Hello Crestbridge Technologies, I would like to discuss a project.'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
 export const PORTFOLIO_URL = 'https://gerald-mathew.me'

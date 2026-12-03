@@ -145,7 +145,11 @@ const metrics = []
 function MoonIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" fill="currentColor" stroke="none" />
+      <path
+        d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"
+        fill="currentColor"
+        stroke="none"
+      />
     </svg>
   )
 }
@@ -278,6 +282,11 @@ function App() {
   const navRef = useRef(null)
 
   useEffect(() => {
+    // The pre-paint theme script has already applied the saved/system theme to
+    // <html>. Reading it here (after hydration) keeps the server and first client
+    // render identical, so there is no hydration mismatch. This is an intentional
+    // external-to-React read, not a cascading render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(getInitialTheme())
     setThemeReady(true)
   }, [])
@@ -432,9 +441,9 @@ function App() {
               Software your school or business can <span>run on.</span>
             </h1>
             <p className="hero-description">
-              From school result portals to everyday business tools, Crestbridge Technologies builds websites,
-              web applications and custom software for teams in Owerri and beyond. Clear process, practical
-              design and systems people can actually use.
+              From school result portals to everyday business tools, Crestbridge Technologies builds
+              websites, web applications and custom software for teams in Owerri and beyond. Clear
+              process, practical design and systems people can actually use.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#contact">
@@ -476,8 +485,8 @@ function App() {
               <p className="section-kicker">Featured work</p>
               <h2 id="work-title">Real systems, built for real organisations.</h2>
               <p>
-                Two production platforms delivered for Sherman Nagel schools, covering both result management
-                and computer-based testing.
+                Two production platforms delivered for Sherman Nagel schools, covering both result
+                management and computer-based testing.
               </p>
             </div>
             <div className="work-grid">
@@ -501,7 +510,12 @@ function App() {
                   )}
                   <p>{project.description}</p>
                   <span className="work-stack">{project.stack}</span>
-                  <a className="work-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="work-link"
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {project.linkText} <span aria-hidden="true">→</span>
                   </a>
                 </article>
@@ -518,8 +532,8 @@ function App() {
               <p className="section-kicker">What we do</p>
               <h2 id="services-title">Websites, web apps and software that fit.</h2>
               <p>
-                Three focused services, each shaped around the people who will use the finished product and the
-                work they need to do.
+                Three focused services, each shaped around the people who will use the finished
+                product and the work they need to do.
               </p>
             </div>
             <div className="service-grid">
@@ -540,7 +554,10 @@ function App() {
             <div className="section-heading">
               <p className="section-kicker">How we work</p>
               <h2 id="process-title">A clear path from idea to handover.</h2>
-              <p>Every project is shaped around its own goals, but the working rhythm stays simple and visible.</p>
+              <p>
+                Every project is shaped around its own goals, but the working rhythm stays simple
+                and visible.
+              </p>
             </div>
             <ol className="process-grid">
               {processSteps.map((step) => (
@@ -560,14 +577,14 @@ function App() {
               <p className="section-kicker">About us</p>
               <h2 id="about-title">A focused team with practical experience.</h2>
               <p>
-                Based in Owerri, Imo State, Crestbridge Technologies works across public-facing websites,
-                internal web applications and custom software. We start with the workflow, the people involved
-                and the outcome they need, then shape a solution that fits.
+                Based in Owerri, Imo State, Crestbridge Technologies works across public-facing
+                websites, internal web applications and custom software. We start with the workflow,
+                the people involved and the outcome they need, then shape a solution that fits.
               </p>
               <p>
-                Our featured work includes live school platforms used for results and computer-based testing.
-                That experience shapes how we think about access, data and reliability from the first
-                conversation.
+                Our featured work includes live school platforms used for results and computer-based
+                testing. That experience shapes how we think about access, data and reliability from
+                the first conversation.
               </p>
               <a className="text-link" href="#owner">
                 Meet the owner <span aria-hidden="true">→</span>
@@ -577,7 +594,8 @@ function App() {
               <span className="about-card-label">Our approach</span>
               <strong>Start with the workflow. Build what fits.</strong>
               <p>
-                We keep the technology purposeful, easy to use and ready to grow with the people who rely on it.
+                We keep the technology purposeful, easy to use and ready to grow with the people who
+                rely on it.
               </p>
             </div>
           </div>
@@ -591,11 +609,16 @@ function App() {
             </div>
             <div>
               <p>
-                Gerald leads design and development at Crestbridge Technologies, with hands-on experience across
-                web interfaces, backend services and school systems. His wider portfolio includes production
-                platforms, open-source tooling and systems projects.
+                Gerald leads design and development at Crestbridge Technologies, with hands-on
+                experience across web interfaces, backend services and school systems. His wider
+                portfolio includes production platforms, open-source tooling and systems projects.
               </p>
-              <a className="text-link" href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
+              <a
+                className="text-link"
+                href={PORTFOLIO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 View portfolio <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -612,7 +635,10 @@ function App() {
             <div className="faq-list">
               {faqs.map((faq, index) => (
                 <details className="faq-item" key={faq.question}>
-                  <summary id={`faq-question-${index + 1}`} aria-controls={`faq-answer-${index + 1}`}>
+                  <summary
+                    id={`faq-question-${index + 1}`}
+                    aria-controls={`faq-answer-${index + 1}`}
+                  >
                     {faq.question}
                   </summary>
                   <p id={`faq-answer-${index + 1}`}>{faq.answer}</p>
@@ -628,8 +654,8 @@ function App() {
               <p className="section-kicker">Contact</p>
               <h2 id="contact-title">Tell us about your project.</h2>
               <p>
-                Send a short note about the goal, the people who will use it and any deadline. We reply within 2
-                business days.
+                Send a short note about the goal, the people who will use it and any deadline. We
+                reply within 2 business days.
               </p>
             </div>
             <div className="contact-grid">
@@ -658,7 +684,9 @@ function App() {
               <div className="contact-card">
                 <span className="contact-label">Location</span>
                 <strong>Owerri, Nigeria</strong>
-                <span className="contact-action contact-action-muted">Working locally and remotely</span>
+                <span className="contact-action contact-action-muted">
+                  Working locally and remotely
+                </span>
               </div>
               <a
                 className="contact-card"

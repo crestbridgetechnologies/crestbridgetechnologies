@@ -1,0 +1,12 @@
+# Normalise text files to LF in the repository; keep PowerShell scripts on CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff binary
+*.woff2 binary

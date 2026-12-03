@@ -1,22 +1,59 @@
 {
   "name": "crestbridge-technologies",
+  "description": "Marketing website for Crestbridge Technologies, a software company in Owerri, Nigeria.",
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "license": "MIT",
+  "author": "Crestbridge Technologies",
+  "homepage": "https://crestbridgetechnologies.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crestbridgetechnologies/crestbridgetechnologies.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crestbridgetechnologies/crestbridgetechnologies/issues"
+  },
+  "keywords": [
+    "crestbridge",
+    "company-website",
+    "react",
+    "vite",
+    "netlify",
+    "static-site",
+    "owerri",
+    "nigeria"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "build:client": "vite build",
     "prerender": "vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check": "npm run lint && npm run format:check && npm run build && npm run check:dist",
+    "audit:runtime": "npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "vite": "^7.0.0"
   }
 }
