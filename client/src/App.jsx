@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import ContactForm from './ContactForm.jsx'
+import SocialProof from './SocialProof.jsx'
+import { EMAIL, PHONE_DISPLAY, PORTFOLIO_URL, TEL_URL, WHATSAPP_URL } from './siteConfig'
 
 const services = [
   {
@@ -49,20 +52,24 @@ const projects = [
     title: 'Sherman Nagel Result Portal',
     description:
       'Role-based result management for teachers, administrators, students and guardians. Score entry, publishing, analytics, scratch-card PINs, CSV exports and QR-verifiable results in one platform.',
-    stack: 'React - Node.js - Supabase - Cloudflare',
+    stack: 'React · Node.js · Supabase · Cloudflare',
     href: 'https://portal.shermannagel.sch.ng',
     linkText: 'Visit live portal',
     visual: 'portal',
+    // To add a real screenshot, include:
+    // image: { src: '/work/result-portal.webp', alt: '...', width: 1200, height: 750 },
   },
   {
     number: '02',
     title: 'Sherman Nagel CBT Portal',
     description:
       'Computer-based testing for entrance aptitude exams. Candidates sign in with an Exam ID and PIN, take timed papers and receive published results, while administrators manage questions, schedules and flags.',
-    stack: 'React - Node.js - Supabase - Cloudflare',
+    stack: 'React · Node.js · Supabase · Cloudflare',
     href: 'https://cbt.shermannagel.sch.ng',
     linkText: 'Visit live portal',
     visual: 'exam',
+    // To add a real screenshot, include:
+    // image: { src: '/work/cbt-portal.webp', alt: '...', width: 1200, height: 750 },
   },
 ]
 
@@ -124,10 +131,16 @@ const faqs = [
   },
   {
     question: 'How do I get in touch?',
-    answer:
-      'Email crestbridgetechnologies@gmail.com with a short note about what you need and we will take it from there.',
+    answer: `Send a message using the form on this page, email ${EMAIL}, or call ${PHONE_DISPLAY}. You can also message us on WhatsApp.`,
   },
 ]
+
+// Add real client feedback here only when the owner provides it. The social-proof
+// section stays out of the page while both arrays are empty.
+const testimonials = []
+// Example: { quote: '...', name: '...', role: '...' }
+const metrics = []
+// Example: { value: '12', label: 'systems launched' }
 
 function MoonIcon() {
   return (
@@ -238,14 +251,42 @@ function ExamMockup() {
   )
 }
 
+function EmailAddress() {
+  const [localPart, domain] = EMAIL.split('@')
+
+  return (
+    <>
+      {localPart}
+      <wbr />@{domain}
+    </>
+  )
+}
+
 function getInitialTheme() {
+  if (typeof document === 'undefined') {
+    return 'light'
+  }
+
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 function App() {
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [theme, setTheme] = useState('light')
+  const [themeReady, setThemeReady] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+  const navRef = useRef(null)
 
   useEffect(() => {
+    setTheme(getInitialTheme())
+    setThemeReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (!themeReady) {
+      return
+    }
+
     document.documentElement.dataset.theme = theme
 
     const themeColor = document.querySelector('meta[name="theme-color"]')
@@ -263,7 +304,42 @@ function App() {
     } catch {
       // Storage may be unavailable; the toggle still works.
     }
-  }, [theme])
+  }, [theme, themeReady])
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (menuOpen) {
+      navRef.current?.querySelector('a')?.focus()
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 861px)')
+
+    function handleDesktopChange(event) {
+      if (event.matches) {
+        setMenuOpen(false)
+      }
+    }
+
+    desktopQuery.addEventListener('change', handleDesktopChange)
+    return () => desktopQuery.removeEventListener('change', handleDesktopChange)
+  }, [])
 
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
@@ -296,14 +372,30 @@ function App() {
             </span>
           </a>
           <div className="header-actions">
-            <nav className="site-nav" aria-label="Primary">
+            <nav
+              id="primary-navigation"
+              className={`site-nav${menuOpen ? ' is-open' : ''}`}
+              aria-label="Primary"
+              ref={navRef}
+              onClick={(event) => {
+                if (event.target.closest('a')) {
+                  setMenuOpen(false)
+                }
+              }}
+            >
               <a href="#work">Work</a>
               <a href="#services">Services</a>
               <a href="#process">Process</a>
               <a href="#about">About</a>
               <a href="#faq">FAQ</a>
               <a href="#contact">Contact</a>
+              <a className="button button-primary nav-cta" href="#contact">
+                Start a project
+              </a>
             </nav>
+            <a className="button button-primary header-cta" href="#contact">
+              Start a project
+            </a>
             <button
               className="theme-toggle"
               type="button"
@@ -313,6 +405,21 @@ function App() {
             >
               {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
+            <button
+              className="mobile-menu-toggle"
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="primary-navigation"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen((open) => !open)}
+              ref={menuButtonRef}
+            >
+              <span className="menu-bars" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </button>
           </div>
         </div>
       </header>
@@ -320,7 +427,7 @@ function App() {
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-copy">
-            <p className="eyebrow">Software company - Owerri, Nigeria</p>
+            <p className="eyebrow">Software company · Owerri, Nigeria</p>
             <h1 id="hero-title">
               Software your school or business can <span>run on.</span>
             </h1>
@@ -330,16 +437,24 @@ function App() {
               design and systems people can actually use.
             </p>
             <div className="hero-actions">
-              <a
-                className="button button-primary"
-                href="mailto:crestbridgetechnologies@gmail.com?subject=Project%20enquiry"
-              >
+              <a className="button button-primary" href="#contact">
                 Start a project
               </a>
               <a className="button button-ghost" href="#work">
                 See our work
               </a>
+              <a
+                className="button button-ghost"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat on WhatsApp
+              </a>
             </div>
+            <p className="hero-contact">
+              Prefer to talk? <a href={TEL_URL}>Call {PHONE_DISPLAY}</a>
+            </p>
             <p className="hero-note">Tell us what you need. We reply within 2 business days.</p>
           </div>
         </section>
@@ -370,7 +485,20 @@ function App() {
                 <article className="work-card" key={project.number}>
                   <span className="service-number">{project.number}</span>
                   <h3>{project.title}</h3>
-                  {project.visual === 'portal' ? <PortalMockup /> : <ExamMockup />}
+                  {project.image ? (
+                    <img
+                      className="work-image"
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      width={project.image.width}
+                      height={project.image.height}
+                      loading="lazy"
+                    />
+                  ) : project.visual === 'portal' ? (
+                    <PortalMockup />
+                  ) : (
+                    <ExamMockup />
+                  )}
                   <p>{project.description}</p>
                   <span className="work-stack">{project.stack}</span>
                   <a className="work-link" href={project.href} target="_blank" rel="noopener noreferrer">
@@ -381,6 +509,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <SocialProof testimonials={testimonials} metrics={metrics} />
 
         <section className="section services" id="services" aria-labelledby="services-title">
           <div className="container">
@@ -465,7 +595,7 @@ function App() {
                 web interfaces, backend services and school systems. His wider portfolio includes production
                 platforms, open-source tooling and systems projects.
               </p>
-              <a className="text-link" href="https://gerald-mathew.me" target="_blank" rel="noopener noreferrer">
+              <a className="text-link" href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
                 View portfolio <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -503,19 +633,36 @@ function App() {
               </p>
             </div>
             <div className="contact-grid">
-              <a className="contact-card" href="mailto:crestbridgetechnologies@gmail.com">
+              <a className="contact-card" href={`mailto:${EMAIL}`}>
                 <span className="contact-label">Email</span>
-                <strong>crestbridgetechnologies@gmail.com</strong>
+                <strong className="contact-email">
+                  <EmailAddress />
+                </strong>
                 <span className="contact-action">Send an email →</span>
+              </a>
+              <a
+                className="contact-card"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-label">WhatsApp</span>
+                <strong>{PHONE_DISPLAY}</strong>
+                <span className="contact-action">Message on WhatsApp →</span>
+              </a>
+              <a className="contact-card" href={TEL_URL}>
+                <span className="contact-label">Phone</span>
+                <strong>{PHONE_DISPLAY}</strong>
+                <span className="contact-action">Call us →</span>
               </a>
               <div className="contact-card">
                 <span className="contact-label">Location</span>
                 <strong>Owerri, Nigeria</strong>
-                <span className="contact-action">Working locally and remotely</span>
+                <span className="contact-action contact-action-muted">Working locally and remotely</span>
               </div>
               <a
                 className="contact-card"
-                href="https://gerald-mathew.me"
+                href={PORTFOLIO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -524,12 +671,10 @@ function App() {
                 <span className="contact-action">View portfolio →</span>
               </a>
             </div>
-            <a
-              className="button button-primary contact-cta"
-              href="mailto:crestbridgetechnologies@gmail.com?subject=Project%20enquiry"
-            >
-              Start a project
-            </a>
+            <div className="contact-form-block">
+              <h3 id="contact-form-title">Send a message</h3>
+              <ContactForm />
+            </div>
           </div>
         </section>
       </main>
@@ -543,13 +688,20 @@ function App() {
             <a href="#work">Work</a>
             <a href="#services">Services</a>
             <a href="#process">Process</a>
-            <a href="#owner">Owner</a>
+            <a href="#about">About</a>
             <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
           </nav>
+          <div className="footer-contact">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+            <a href={TEL_URL}>Call {PHONE_DISPLAY}</a>
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </div>
         </div>
         <div className="container footer-bottom">
-          <p>© {new Date().getFullYear()} Crestbridge Technologies - Owerri, Nigeria</p>
+          <p>© {new Date().getFullYear()} Crestbridge Technologies · Owerri, Nigeria</p>
           <p>Connecting Ideas to Innovation.</p>
         </div>
       </footer>

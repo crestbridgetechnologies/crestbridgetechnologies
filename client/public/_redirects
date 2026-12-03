@@ -1,0 +1,11 @@
+/contact   /#contact   301
+/services  /#services  301
+/work      /#work      301
+/about     /#about     301
+/faq       /#faq       301
+/process   /#process   301
+
+# Native (JavaScript disabled) contact form submissions land on a branded
+# confirmation page. AJAX submissions show the inline status instead.
+/thanks     /thanks.html  200
+/thanks/    /thanks.html  200

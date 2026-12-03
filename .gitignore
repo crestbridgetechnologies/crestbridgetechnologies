@@ -7,3 +7,7 @@ dist-ssr/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Public site URL config (no secrets) must ship with the build so the
+# canonical/OG/JSON-LD/robots/sitemap values stay in one place.
+!client/.env

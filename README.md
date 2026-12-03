@@ -26,9 +26,10 @@ It is a static React application with no backend. All content lives in the sourc
 - **React 19** - UI components
 - **Vite 7** - development server and production build
 - **Plain CSS** - all styling lives in `client/src/styles.css`
-- **Netlify** - static hosting and deployment
+- **React DOM server** - build-time prerendering, no extra runtime dependencies
+- **Netlify** - static hosting, Netlify Forms and deployment
 
-No routing, state management or component libraries are used. The site is intentionally small and dependency-light.
+No client-side routing, state management or component libraries are used. The site is intentionally small and dependency-light. The production build prerenders the page to static HTML and hydrates it in the browser, so the content is available without JavaScript.
 
 ## Getting started
 
@@ -43,27 +44,49 @@ npm run dev
 Vite prints a local URL (usually `http://localhost:5173`). To produce a production build:
 
 ```bash
-npm run build     # outputs to client/dist
+npm run build     # prerenders the page and outputs to client/dist
 npm run preview   # serves the production build locally
 ```
+
+`npm run build` runs three steps: the client build, an SSR build of `src/entry-server.jsx`, and `scripts/prerender.js`, which injects the rendered markup into `dist/index.html`. `npm run build:client` skips prerendering if you only need the client bundle.
 
 ## Project structure
 
 ```text
 .
 ├── client/
-│   ├── index.html          # Document head, meta tags, theme bootstrap, JSON-LD
-│   ├── public/             # Static assets served at the site root
-│   │   ├── favicon.svg
+│   ├── .env                    # VITE_SITE_URL (one-line domain switch)
+│   ├── index.html              # Document head, meta tags, JSON-LD and theme bootstrap link
+│   ├── public/                 # Static assets served at the site root
+│   │   ├── __forms.html        # Static skeleton so Netlify detects the contact form
+│   │   ├── _headers            # CSP, HSTS, cache and security headers
+│   │   ├── _redirects          # Legacy section URLs and the /thanks rewrite
+│   │   ├── 404.html            # Branded not-found page
+│   │   ├── thanks.html         # Branded confirmation page for no-JS submissions
+│   │   ├── status.css          # Shared styles for the 404 and thanks pages
+│   │   ├── theme-init.js       # Applies the saved/system theme before first paint
+│   │   ├── apple-touch-icon.png
+│   │   ├── favicon.ico         # Legacy browser fallback
+│   │   ├── favicon.svg         # Theme-swapping SVG favicon
 │   │   ├── favicon-white.svg
+│   │   ├── icon-192.png
+│   │   ├── icon-512.png
 │   │   ├── logo-light.svg
 │   │   ├── logo-dark.svg
-│   │   ├── robots.txt
-│   │   └── sitemap.xml
+│   │   ├── og-image.png        # 1200x630 social share image
+│   │   └── site.webmanifest
+│   ├── scripts/
+│   │   ├── generate-brand-assets.ps1  # Regenerates the OG share image
+│   │   ├── prerender.js               # Injects server-rendered HTML into dist
+│   │   └── serve.mjs                  # Local preview that applies _headers/_redirects
 │   ├── src/
-│   │   ├── main.jsx        # React entry point
-│   │   ├── App.jsx         # Page sections and all site content
-│   │   └── styles.css      # Layout, theming and responsive styles
+│   │   ├── main.jsx            # Hydrates the prerendered page (or renders in dev)
+│   │   ├── entry-server.jsx    # Build-time renderToString entry
+│   │   ├── App.jsx             # Page sections and all site content
+│   │   ├── ContactForm.jsx     # Netlify Forms AJAX form
+│   │   ├── SocialProof.jsx     # Hidden until real testimonials/metrics are added
+│   │   ├── siteConfig.js       # Phone, WhatsApp, email and social links
+│   │   └── styles.css          # Layout, theming and responsive styles
 │   ├── package.json
 │   └── vite.config.js
 ├── .gitignore
@@ -81,8 +104,22 @@ Most copy is defined in arrays near the top of `client/src/App.jsx`:
 | `projects` | The "Featured work" cards |
 | `processSteps` | The "How we work" steps |
 | `faqs` | The FAQ accordion |
+| `testimonials` | Real client quotes; the block stays hidden while empty |
+| `metrics` | Real proof numbers; the block stays hidden while empty |
 
 Section headings and paragraphs live inline in the JSX below those arrays. Visual styling is in `client/src/styles.css`, and page metadata (title, description, social tags, JSON-LD) is in `client/index.html`.
+
+To use a real project screenshot instead of a drawn mock-up, add an `image` object to a project:
+
+```js
+image: { src: '/work/result-portal.webp', alt: 'Result portal dashboard', width: 1200, height: 750 }
+```
+
+Place the image in `client/public/work/`. The card renders it with `loading="lazy"`, explicit `width`/`height` and the supplied `alt` text.
+
+### Contact details
+
+Phone, WhatsApp, email and profile links live in `client/src/siteConfig.js`. The phone number is defined once as `PHONE_NUMBER`; the `tel:` and `wa.me` links are derived from it.
 
 ## Theming
 
@@ -90,7 +127,7 @@ The site supports light and dark modes:
 
 - It follows the visitor's system preference by default.
 - The header toggle saves the choice in `localStorage` under `crestbridge-theme`.
-- An inline script in `client/index.html` applies the theme before React loads to avoid a flash of the wrong theme.
+- An external `client/public/theme-init.js` loads synchronously in the head and applies the theme before the page paints, avoiding a flash of the wrong theme.
 - The favicon and `theme-color` meta tag swap with the theme.
 
 ## Deployment
@@ -102,6 +139,33 @@ Netlify is configured through the Netlify UI (there is no `netlify.toml`):
 - **Publish directory:** `dist`
 
 Any push to `main` triggers a new deploy. The same build can be hosted on any static host by running `npm run build` and serving `client/dist`.
+
+### Site URL and custom domain
+
+`client/.env` contains `VITE_SITE_URL`, the single value used by the canonical tag, `og:url`, JSON-LD `url`/`logo`/`image`, `robots.txt` and `sitemap.xml`. To move to a custom domain, change that one line and redeploy.
+
+### Netlify Forms
+
+The contact form works two ways:
+
+- **JavaScript enabled:** `client/src/ContactForm.jsx` submits `application/x-www-form-urlencoded` data to `/` with `fetch`, then shows an inline success or error message. The button is disabled while the request is in flight, and the request is aborted after 20 seconds so the form cannot hang.
+- **JavaScript disabled:** the form posts natively to `/thanks`, which `_redirects` serves as the branded `client/public/thanks.html` confirmation page.
+
+Form detection is handled by `client/public/__forms.html`, a static skeleton containing every field name, including the hidden `form-name` and the `bot-field` honeypot. Netlify strips the `data-netlify` attribute from deployed HTML, so that attribute lives only on the static skeleton, not on the hydrated React form. This keeps the prerendered markup and the client render identical.
+
+Owner steps in the Netlify UI:
+
+1. Enable form detection for the site **before** the next deploy.
+2. Deploy, then confirm `contact` appears under **Forms**.
+3. Add an email notification and choose a recipient who is a member of the Netlify team.
+4. Submit a test enquiry and confirm it appears under the form's submissions.
+
+### Redirects, headers and 404s
+
+- `client/public/_redirects` sends `/contact`, `/services`, `/work`, `/about`, `/faq` and `/process` to the matching in-page anchors with a `301`, and serves `/thanks` from `thanks.html` with a `200`. There is deliberately no SPA catch-all.
+- `client/public/_headers` sets a strict Content-Security-Policy (`script-src 'self'; style-src 'self'`), HSTS, `Cross-Origin-Opener-Policy`, immutable caching for `/assets/*`, week-long caching for root images, the correct manifest content type, and no-index headers for the form skeleton, 404 and confirmation page. There are no inline scripts or styles in the shipped HTML, so the CSP needs no `unsafe-inline` or nonce.
+- `client/public/404.html` is a static, branded not-found page. Netlify serves it with a real `404` status for unknown paths.
+- `npm run serve` hosts `client/dist` on `http://127.0.0.1:5500` and emulates Netlify's `_headers`, `_redirects` and 404 so the production build can be checked locally.
 
 ## Branding
 
@@ -125,7 +189,8 @@ The organisation profile README is maintained separately in the [`crestbridgetec
 - [Live website](https://crestbridgetechnologies.netlify.app/)
 - [Crestbridge Technologies on GitHub](https://github.com/crestbridgetechnologies)
 - [Owner portfolio](https://gerald-mathew.me)
-- **Contact:** [crestbridgetechnologies@gmail.com](mailto:crestbridgetechnologies@gmail.com)
+- **Email:** [crestbridgetechnologies@gmail.com](mailto:crestbridgetechnologies@gmail.com)
+- **Phone / WhatsApp:** [+234 810 294 9173](tel:+2348102949173)
 
 ---
 

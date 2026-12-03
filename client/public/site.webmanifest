@@ -1,0 +1,23 @@
+{
+  "name": "Crestbridge Technologies",
+  "short_name": "Crestbridge",
+  "description": "Websites, web applications and custom software for schools, SMEs and startups in Owerri, Nigeria.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#071a2b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

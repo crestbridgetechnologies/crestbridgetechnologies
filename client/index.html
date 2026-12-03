@@ -8,10 +8,10 @@
       name="description"
       content="Crestbridge Technologies builds websites, web applications and custom software for schools, SMEs and startups in Owerri and beyond."
     />
-    <link rel="canonical" href="https://crestbridgetechnologies.netlify.app/" />
+    <link rel="canonical" href="__SITE_URL__/" />
     <meta property="og:site_name" content="Crestbridge Technologies" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://crestbridgetechnologies.netlify.app/" />
+    <meta property="og:url" content="__SITE_URL__/" />
     <meta
       property="og:title"
       content="Crestbridge Technologies | Websites, Web Apps and Custom Software in Owerri"
@@ -20,7 +20,15 @@
       property="og:description"
       content="Practical websites, web applications and custom software for schools, SMEs and startups. Based in Owerri, Nigeria."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Crestbridge Technologies — Software your school or business can run on."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="Crestbridge Technologies | Websites, Web Apps and Custom Software in Owerri"
@@ -29,45 +37,51 @@
       name="twitter:description"
       content="Practical websites, web applications and custom software for schools, SMEs and startups. Based in Owerri, Nigeria."
     />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Crestbridge Technologies — Software your school or business can run on."
+    />
     <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (function () {
-        var themeMeta = document.getElementById('theme-color')
-        var favicon = document.getElementById('favicon')
-
-        function applyTheme(theme) {
-          document.documentElement.dataset.theme = theme
-          if (themeMeta) {
-            themeMeta.setAttribute('content', theme === 'dark' ? '#071a2b' : '#ffffff')
-          }
-          if (favicon) {
-            favicon.setAttribute('href', theme === 'dark' ? '/favicon-white.svg' : '/favicon.svg')
-          }
-        }
-
-        try {
-          var stored = localStorage.getItem('crestbridge-theme')
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-          applyTheme(theme)
-        } catch (error) {
-          applyTheme('light')
-        }
-      })()
-    </script>
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script src="/theme-init.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "name": "Crestbridge Technologies",
-        "url": "https://crestbridgetechnologies.netlify.app/",
-        "logo": "https://crestbridgetechnologies.netlify.app/logo-light.svg",
+        "url": "__SITE_URL__/",
+        "logo": "__SITE_URL__/logo-light.svg",
+        "image": "__SITE_URL__/og-image.png",
         "description": "Crestbridge Technologies designs and builds websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.",
         "email": "crestbridgetechnologies@gmail.com",
+        "telephone": "+2348102949173",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Owerri"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Imo State"
+          },
+          {
+            "@type": "Country",
+            "name": "Nigeria"
+          }
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Gerald Mathew",
+          "url": "https://gerald-mathew.me"
+        },
+        "sameAs": [
+          "https://gerald-mathew.me",
+          "https://github.com/crestbridgetechnologies"
+        ],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Owerri",
