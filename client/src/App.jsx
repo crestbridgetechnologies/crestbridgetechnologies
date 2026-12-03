@@ -125,7 +125,7 @@ const faqs = [
   {
     question: 'How do I get in touch?',
     answer:
-      'Email geraldmathewdev@gmail.com with a short note about what you need and we will take it from there.',
+      'Email crestbridgetechnologies@gmail.com with a short note about what you need and we will take it from there.',
   },
 ]
 
@@ -332,7 +332,7 @@ function App() {
             <div className="hero-actions">
               <a
                 className="button button-primary"
-                href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry"
+                href="mailto:crestbridgetechnologies@gmail.com?subject=Project%20enquiry"
               >
                 Start a project
               </a>
@@ -503,9 +503,9 @@ function App() {
               </p>
             </div>
             <div className="contact-grid">
-              <a className="contact-card" href="mailto:geraldmathewdev@gmail.com">
+              <a className="contact-card" href="mailto:crestbridgetechnologies@gmail.com">
                 <span className="contact-label">Email</span>
-                <strong>geraldmathewdev@gmail.com</strong>
+                <strong>crestbridgetechnologies@gmail.com</strong>
                 <span className="contact-action">Send an email →</span>
               </a>
               <div className="contact-card">
@@ -526,7 +526,7 @@ function App() {
             </div>
             <a
               className="button button-primary contact-cta"
-              href="mailto:geraldmathewdev@gmail.com?subject=Project%20enquiry"
+              href="mailto:crestbridgetechnologies@gmail.com?subject=Project%20enquiry"
             >
               Start a project
             </a>

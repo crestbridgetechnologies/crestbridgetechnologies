@@ -1,53 +1,114 @@
 <div align="center">
 
-<img src="client/public/logo-light.svg#gh-light-mode-only" alt="Crestbridge Technologies" width="460" />
-<img src="client/public/logo-dark.svg#gh-dark-mode-only" alt="Crestbridge Technologies" width="460" />
+<img src="client/public/logo-light.svg#gh-light-mode-only" alt="Crestbridge Technologies" width="420" />
+<img src="client/public/logo-dark.svg#gh-dark-mode-only" alt="Crestbridge Technologies" width="420" />
 
-# Crestbridge Technologies
+# Crestbridge Technologies - Website
 
-**Connecting Ideas to Innovation.**
+**Source code for the Crestbridge Technologies company website.**
 
-[![Based in](https://img.shields.io/badge/Based%20in-Owerri%2C%20Imo%20State-0B2A4A?style=flat-square)](https://github.com/crestbridgetechnologies)
-[![Focus](https://img.shields.io/badge/Focus-Web%20%26%20Software-12708A?style=flat-square)](https://github.com/crestbridgetechnologies)
+[![Live site](https://img.shields.io/badge/Live%20site-crestbridgetechnologies.netlify.app-12708A?style=flat-square)](https://crestbridgetechnologies.netlify.app/)
+[![Built with](https://img.shields.io/badge/Built%20with-React%20%2B%20Vite-0B2A4A?style=flat-square)](https://vite.dev/)
+[![Deployed on](https://img.shields.io/badge/Deployed%20on-Netlify-35BDD3?style=flat-square)](https://www.netlify.com/)
 
 </div>
 
-## About
+## About the site
 
-Crestbridge Technologies is a software company based in Owerri, Imo State. We design and build websites, web applications and custom business software for schools, small and medium businesses, startups and individuals.
+This repository contains the single-page marketing site for **Crestbridge Technologies**, a software company based in Owerri, Imo State, Nigeria. The site introduces the company, its services, featured work, process, owner and contact details.
 
-Every engagement starts with understanding the workflow, the people involved and the outcome they need. From there we design, build and refine a solution that fits, then support it as it grows. Our tagline sums up the approach: **"Connecting Ideas to Innovation."**
+It is a static React application with no backend. All content lives in the source files, so updates are made by editing the components and redeploying.
 
-## What we do
+**Live site:** [crestbridgetechnologies.netlify.app](https://crestbridgetechnologies.netlify.app/)
 
-- **Websites** - professional, fast and easy-to-manage sites that give organisations a clear presence online.
-- **Web applications** - secure browser-based platforms for admissions, results, payments and day-to-day operations.
-- **Custom business software** - tailored systems built around real workflows, from dashboards and reporting to data tools.
+## Tech stack
 
-## Who we work with
+- **React 19** - UI components
+- **Vite 7** - development server and production build
+- **Plain CSS** - all styling lives in `client/src/styles.css`
+- **Netlify** - static hosting and deployment
 
-Schools · Small and medium businesses · Startups · Individuals
+No routing, state management or component libraries are used. The site is intentionally small and dependency-light.
 
-## Featured work
+## Getting started
 
-- [Sherman Nagel Result Portal](https://portal.shermannagel.sch.ng) - role-based result management with score entry, publishing, analytics, scratch-card PINs and QR-verifiable results.
-- [Sherman Nagel CBT Portal](https://cbt.shermannagel.sch.ng) - computer-based testing for entrance aptitude exams, with timed papers, secure PINs and published results.
+Requirements: Node.js 20+ and npm.
 
-## How we work
+```bash
+cd client
+npm install
+npm run dev
+```
 
-1. **Understand** - talk through the goal, the people who will use the system and the constraints.
-2. **Plan** - agree what will be built, what matters most and how the work will be reviewed.
-3. **Build** - design and develop in stages, with working builds to review and feedback to act on.
-4. **Handover** - launch the system, document the important parts and agree support options.
+Vite prints a local URL (usually `http://localhost:5173`). To produce a production build:
 
-## Contact
+```bash
+npm run build     # outputs to client/dist
+npm run preview   # serves the production build locally
+```
 
-- **Email:** [geraldmathewdev@gmail.com](mailto:geraldmathewdev@gmail.com)
-- **Owner:** [gerald-mathew.me](https://gerald-mathew.me)
-- **Location:** Owerri, Nigeria
-- **Response:** We aim to reply within 2 business days.
+## Project structure
 
-## Brand palette
+```text
+.
+├── client/
+│   ├── index.html          # Document head, meta tags, theme bootstrap, JSON-LD
+│   ├── public/             # Static assets served at the site root
+│   │   ├── favicon.svg
+│   │   ├── favicon-white.svg
+│   │   ├── logo-light.svg
+│   │   ├── logo-dark.svg
+│   │   ├── robots.txt
+│   │   └── sitemap.xml
+│   ├── src/
+│   │   ├── main.jsx        # React entry point
+│   │   ├── App.jsx         # Page sections and all site content
+│   │   └── styles.css      # Layout, theming and responsive styles
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+└── README.md
+```
+
+## Editing content
+
+Most copy is defined in arrays near the top of `client/src/App.jsx`:
+
+| Array | Controls |
+| --- | --- |
+| `services` | The "What we do" cards |
+| `proofPoints` | The key-facts strip under the hero |
+| `projects` | The "Featured work" cards |
+| `processSteps` | The "How we work" steps |
+| `faqs` | The FAQ accordion |
+
+Section headings and paragraphs live inline in the JSX below those arrays. Visual styling is in `client/src/styles.css`, and page metadata (title, description, social tags, JSON-LD) is in `client/index.html`.
+
+## Theming
+
+The site supports light and dark modes:
+
+- It follows the visitor's system preference by default.
+- The header toggle saves the choice in `localStorage` under `crestbridge-theme`.
+- An inline script in `client/index.html` applies the theme before React loads to avoid a flash of the wrong theme.
+- The favicon and `theme-color` meta tag swap with the theme.
+
+## Deployment
+
+Netlify is configured through the Netlify UI (there is no `netlify.toml`):
+
+- **Base directory:** `client`
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+
+Any push to `main` triggers a new deploy. The same build can be hosted on any static host by running `npm run build` and serving `client/dist`.
+
+## Branding
+
+The logo is available in two variations in `client/public/`:
+
+- `logo-light.svg` for light backgrounds
+- `logo-dark.svg` for dark backgrounds
 
 | Colour | Hex code |
 | --- | --- |
@@ -57,21 +118,14 @@ Schools · Small and medium businesses · Startups · Individuals
 | Bright Cyan | `#35BDD3` |
 | Light Aqua | `#7EE0E6` |
 
-The logo is available in two variations in [`client/public/`](client/public/): `logo-light.svg` for light backgrounds and `logo-dark.svg` for dark backgrounds.
-
-## Development
-
-The frontend lives in [`client/`](client/) as a React + Vite app; from that directory, run `npm install` and `npm run dev` to view it locally.
-
-The site supports light and dark themes. It follows your system preference by default, and the toggle in the header saves your choice locally.
-
-Netlify uses `client/` as the base directory and `dist/` as the publish directory (configured in the Netlify UI).
+The organisation profile README is maintained separately in the [`crestbridgetechnologies/.github`](https://github.com/crestbridgetechnologies/.github) repository.
 
 ## Links
 
 - [Live website](https://crestbridgetechnologies.netlify.app/)
 - [Crestbridge Technologies on GitHub](https://github.com/crestbridgetechnologies)
-- [Portfolio of the owner](https://gerald-mathew.me)
+- [Owner portfolio](https://gerald-mathew.me)
+- **Contact:** [crestbridgetechnologies@gmail.com](mailto:crestbridgetechnologies@gmail.com)
 
 ---
 
