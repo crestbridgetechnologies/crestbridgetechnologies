@@ -34,10 +34,10 @@ provider itself should go to that provider.
 
 Security-relevant areas of this repository include:
 
-- `client/public/_headers` — Content-Security-Policy and other response headers
-- `client/public/_redirects` — redirect and rewrite rules
-- `client/src/ContactForm.jsx` — form submission handling
-- `client/index.html` — metadata, structured data and theme bootstrap
+- `client/public/_headers` - Content-Security-Policy and other response headers
+- `client/public/_redirects` - redirect and rewrite rules
+- `client/src/ContactForm.jsx` - form submission handling
+- `client/index.html` - metadata, structured data and theme bootstrap
 
 ## Security-relevant dependencies
 

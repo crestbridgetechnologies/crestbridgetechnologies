@@ -474,7 +474,7 @@ main[id] {
 
 /* Sections */
 .section {
-  padding: clamp(4rem, 8vw, 6rem) 0;
+  padding: clamp(3rem, 5.5vw, 4.5rem) 0;
 }
 
 .section-kicker {
@@ -1284,7 +1284,7 @@ a.contact-card:hover .contact-action {
 
 /* Footer */
 .site-footer {
-  padding-top: 2.5rem;
+  padding-top: 2rem;
   background: var(--footer-bg);
   color: var(--footer-text);
 }

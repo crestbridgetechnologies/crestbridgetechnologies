@@ -42,7 +42,7 @@ export default function ContactForm() {
       form.reset()
       setStatus({
         state: 'success',
-        message: 'Thanks — your message has been sent. We aim to reply within 2 business days.',
+        message: 'Thanks - your message has been sent. We aim to reply within 2 business days.',
       })
     } catch (error) {
       console.error('Contact form submission failed', error)
