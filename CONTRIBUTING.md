@@ -8,7 +8,7 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Prerequisites
 
-- Node.js 22 LTS (or 20.19+). The exact version is in `.nvmrc`.
+- Node.js 26+ (or 24 LTS). The exact version is in `.nvmrc`.
 - npm, which ships with Node.js.
 - Git.
 

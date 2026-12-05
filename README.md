@@ -37,7 +37,7 @@ No client-side routing, state management or component libraries are used. The si
 
 ## Getting started
 
-Requirements: Node.js 22 LTS (or 20.19+) and npm. The version is pinned in `.nvmrc`; run `nvm use` if you use nvm.
+Requirements: Node.js 26+ (or 24 LTS) and npm. The version is pinned in `.nvmrc`; run `nvm use` if you use nvm.
 
 ```bash
 cd client
