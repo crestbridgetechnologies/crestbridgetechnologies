@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Vite prints a local URL (usually `http://localhost:5173`). Use
+Vite prints a local URL at `http://localhost:5500`, with hot reload. Use
 `npm run serve` to preview the production build with the same `_headers` and
 `_redirects` behaviour as Netlify.
 
@@ -30,7 +30,7 @@ Run these from `client/`:
 
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server |
+| `npm run dev` | Start the Vite development server on port 5500 with hot reload |
 | `npm run build` | Build, prerender and output to `client/dist` |
 | `npm run preview` | Serve the build with `vite preview` |
 | `npm run serve` | Serve the build with local Netlify header/redirect emulation |

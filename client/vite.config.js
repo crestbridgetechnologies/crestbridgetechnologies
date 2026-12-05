@@ -50,6 +50,10 @@ export default defineConfig(({ mode }) => {
   const siteUrl = normaliseSiteUrl(env.VITE_SITE_URL)
 
   return {
+    server: {
+      port: 5500,
+      strictPort: true,
+    },
     plugins: [
       react(),
       {

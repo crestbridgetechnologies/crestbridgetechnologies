@@ -327,8 +327,20 @@ function App() {
       }
     }
 
+    function handlePointerDown(event) {
+      const target = event.target
+      if (navRef.current?.contains(target) || menuButtonRef.current?.contains(target)) {
+        return
+      }
+      setMenuOpen(false)
+    }
+
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
   }, [menuOpen])
 
   useEffect(() => {

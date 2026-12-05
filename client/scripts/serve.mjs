@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(projectRoot, 'dist')
 const host = process.env.HOST || '127.0.0.1'
-const port = Number(process.env.PORT || 5500)
+const port = Number(process.env.PORT || 5501)
 
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',

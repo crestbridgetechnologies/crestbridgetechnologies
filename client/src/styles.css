@@ -25,8 +25,9 @@
   --footer-bg: #0b2a4a;
   --footer-text: #cfe5ee;
   --footer-muted: #a9c8d7;
-  --header-height: 88px;
+  --header-height: 72px;
 
+  color-scheme: light;
   font-family:
     system-ui,
     -apple-system,
@@ -62,6 +63,8 @@
   --footer-bg: #04121f;
   --footer-text: #b9d5e0;
   --footer-muted: #9ebfcc;
+
+  color-scheme: dark;
 }
 
 *,
@@ -140,6 +143,7 @@ main[id] {
   top: 0;
   z-index: 20;
   background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -150,7 +154,7 @@ main[id] {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  min-height: var(--header-height);
+  height: var(--header-height);
 }
 
 .brand-logo-card {
@@ -164,7 +168,7 @@ main[id] {
 }
 
 .brand-logo-card img {
-  width: clamp(150px, 20vw, 210px);
+  width: clamp(132px, 16vw, 184px);
 }
 
 .brand-logo-card .logo-dark {

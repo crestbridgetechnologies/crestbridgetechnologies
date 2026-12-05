@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-Vite prints a local URL (usually `http://localhost:5173`). To produce a production build:
+Vite prints a local URL at `http://localhost:5500`. Changes hot-reload in the browser. To produce a production build:
 
 ```bash
 npm run build     # prerenders the page and outputs to client/dist
@@ -60,12 +60,12 @@ Run these from `client/`:
 
 | Script | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server |
+| `npm run dev` | Start the Vite development server on port 5500 with hot reload |
 | `npm run build` | Build, prerender and output to `client/dist` |
 | `npm run build:client` | Build the client bundle only, without prerendering |
 | `npm run prerender` | Rebuild the SSR bundle and re-run the prerender step |
 | `npm run preview` | Serve the build with `vite preview` |
-| `npm run serve` | Serve the build with local Netlify header/redirect emulation on port 5500 |
+| `npm run serve` | Serve the build with local Netlify header/redirect emulation on port 5501 |
 | `npm run lint` | Run ESLint |
 | `npm run lint:fix` | Run ESLint and apply safe fixes |
 | `npm run format` | Format the project with Prettier |
@@ -225,7 +225,7 @@ Owner steps in the Netlify UI:
 - `client/public/_redirects` sends `/contact`, `/services`, `/work`, `/about`, `/faq` and `/process` to the matching in-page anchors with a `301`, and serves `/thanks` from `thanks.html` with a `200`. There is deliberately no SPA catch-all.
 - `client/public/_headers` sets a strict Content-Security-Policy (`script-src 'self'; style-src 'self'`), HSTS, `Cross-Origin-Opener-Policy`, immutable caching for `/assets/*`, week-long caching for root images, the correct manifest content type, and no-index headers for the form skeleton, 404 and confirmation page. There are no inline scripts or styles in the shipped HTML, so the CSP needs no `unsafe-inline` or nonce.
 - `client/public/404.html` is a static, branded not-found page. Netlify serves it with a real `404` status for unknown paths.
-- `npm run serve` hosts `client/dist` on `http://127.0.0.1:5500` and emulates Netlify's `_headers`, `_redirects` and 404 so the production build can be checked locally.
+- `npm run serve` hosts `client/dist` on `http://127.0.0.1:5501` and emulates Netlify's `_headers`, `_redirects` and 404 so the production build can be checked locally.
 
 ## Branding
 
