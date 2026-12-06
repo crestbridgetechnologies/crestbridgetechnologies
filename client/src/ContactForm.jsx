@@ -21,7 +21,7 @@ export default function ContactForm() {
     const form = event.currentTarget
     submittingRef.current = true
     setSubmitting(true)
-    setStatus({ state: 'sending', message: 'Sending your message…' })
+    setStatus({ state: 'sending', message: 'Sending your message.' })
 
     const controller = new AbortController()
     const timeoutId = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS)
@@ -46,10 +46,10 @@ export default function ContactForm() {
       })
     } catch (error) {
       console.error('Contact form submission failed', error)
-      const message =
-        error.name === 'AbortError'
-          ? `The request timed out. Please email ${EMAIL} instead.`
-          : `Sorry, the form could not be sent. Please email ${EMAIL} instead.`
+      const isAbortError = error instanceof Error && error.name === 'AbortError'
+      const message = isAbortError
+        ? `The request timed out. Please email ${EMAIL} instead.`
+        : `Sorry, the form could not be sent. Please email ${EMAIL} instead.`
       setStatus({ state: 'error', message })
     } finally {
       window.clearTimeout(timeoutId)
@@ -65,13 +65,15 @@ export default function ContactForm() {
       name="contact"
       method="POST"
       action="/thanks"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
       aria-labelledby="contact-form-title"
       aria-busy={submitting}
       onSubmit={handleSubmit}
     >
       <input type="hidden" name="form-name" value="contact" />
 
-      <p className="form-honeypot">
+      <p className="form-honeypot" aria-hidden="true">
         <label htmlFor="contact-bot-field">Leave this field empty</label>
         <input id="contact-bot-field" name="bot-field" tabIndex={-1} autoComplete="off" />
       </p>
@@ -99,7 +101,9 @@ export default function ContactForm() {
             Service <span>(optional)</span>
           </label>
           <select id="contact-service" name="service" defaultValue="" autoComplete="off">
-            <option value="">Select a service</option>
+            <option value="" disabled>
+              Select a service
+            </option>
             <option value="Website">Website</option>
             <option value="Web application">Web application</option>
             <option value="Custom software">Custom software</option>
@@ -135,7 +139,7 @@ export default function ContactForm() {
 
       <div className="form-actions">
         <button className="button button-primary" type="submit" disabled={submitting}>
-          {submitting ? 'Sending…' : 'Send message'}
+          {submitting ? 'Sending.' : 'Send message'}
         </button>
         <p className="form-status" role="status" aria-live="polite" data-state={status.state}>
           {status.message}

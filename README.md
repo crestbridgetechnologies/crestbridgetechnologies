@@ -37,7 +37,7 @@ No client-side routing, state management or component libraries are used. The si
 
 ## Getting started
 
-Requirements: Node.js 26+ (or 24 LTS) and npm. The version is pinned in `.nvmrc`; run `nvm use` if you use nvm.
+Requirements: Node.js 26 (or 24 LTS) and npm. The version is pinned in `.nvmrc`; run `nvm use` if you use nvm.
 
 ```bash
 cd client
@@ -196,13 +196,13 @@ Deployment is reproducible from the committed [`netlify.toml`](netlify.toml):
 - **Base directory:** `client`
 - **Build command:** `npm run build`
 - **Publish directory:** `dist`
-- **Node version:** 22
+- **Node version:** 26 (`.nvmrc`; CI/Netlify use Node 26)
 
 Netlify reads these values on every deploy, so a fresh clone and a connected site build the same way without relying on dashboard-only settings. Any push to `main` triggers a new deploy, and the same build can be hosted on any static host by running `npm run build` and serving `client/dist`.
 
 ### Site URL and custom domain
 
-`client/.env` contains `VITE_SITE_URL`, the single value used by the canonical tag, `og:url`, JSON-LD `url`/`logo`/`image`, `robots.txt` and `sitemap.xml`. To move to a custom domain, change that one line and redeploy.
+`client/.env.example` documents `VITE_SITE_URL`, the single value used by the canonical tag, `og:url`, JSON-LD `url`/`logo`/`image`, `robots.txt` and `sitemap.xml`. For a local override, copy it to `client/.env` (gitignored). To move to a custom domain, change that value in the deployment environment (or the local `.env`) and redeploy.
 
 ### Netlify Forms
 
